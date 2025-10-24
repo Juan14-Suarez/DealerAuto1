@@ -1,0 +1,101 @@
+﻿@model IEnumerable<DealerAuto1.Models.DetalleVenta>
+
+@{
+    Layout = null;
+}
+
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>DetalleVenta - Imprimir</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            color: #111;
+            margin: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            border: 1px solid #ccc;
+            padding: 6px;
+            text-align: left;
+        }
+
+        th {
+            background: #f2f2f2;
+        }
+    </style>
+
+    @Html.Raw("<style>@media print { a, .no-print { display: none !important; } }</style>")
+</head>
+<body>
+    <h2>Detalle De Ventas</h2>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.PrecioUnitario)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Cantidad)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Subtotal)
+                </th>
+                <th>
+                    Registro
+                </th>
+                <th>
+                    IdVehiculo
+                </th>
+                <th>
+                    IdVenta
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.PrecioUnitario)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Cantidad)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Subtotal)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.FechaRegistro)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.IdVehiculoNavigation.IdVehiculo)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.IdVentaNavigation.IdVenta)
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <p class="no-print" style="margin-top:12px;">
+        <a href="javascript:window.print();">Imprimir</a>
+    </p>
+
+    <script>
+        window.addEventListener('load', function () {
+            window.print();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+﻿@model IEnumerable<DealerAuto1.Models.Usuario>
+
+@{
+    ViewData["Title"] = "Usuarios";
+}
+
+<script src="https://kit.fontawesome.com/8fb032c49c.js" crossorigin="anonymous"></script>
+
+<h1>Usuarios <i class="fa-solid fa-user"></i></h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-success">Crear Nuevo</a>
+    <a asp-action="Print" class="btn btn-secondary" target="_blank" asp-route-buscar="@ViewBag.BusquedaActual">Imprimir</a>
+</p>
+
+<form asp-controller="Usuarios" asp-action="Index" method="get">
+    <p>
+        Buscar: <input type="text" name="buscar" placeholder="NombreCompleto" class="form-text" />
+        <input type="submit" value="Buscar" class="btn btn-sm btn-dark" />
+    </p>
+</form>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>@Html.DisplayNameFor(model => model.UserName)</th>
+            <th>@Html.DisplayNameFor(model => model.FechaRegistro)</th>
+            <th>@Html.DisplayNameFor(model => model.Email)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.NombreCompleto)</td>
+                <td>@Html.DisplayFor(modelItem => item.UserName)</td>
+                <td>@Html.DisplayFor(modelItem => item.FechaRegistro)</td>
+                <td>@Html.DisplayFor(modelItem => item.Email)</td>
+                <td>
+                    <div class="btn-group" role="group" aria-label="Acciones">
+                    <a asp-action="Edit" class="btn btn-warning" asp-route-id="@item.Id"><i class="fa-solid fa-pen-to-square"></i></a><br />
+                    <a asp-action="Details" class="btn btn-primary" asp-route-id="@item.Id"><i class="fa-solid fa-circle-info"></i></a><br />
+                    <a asp-action="Delete" class="btn btn-danger" asp-route-id="@item.Id"><i class="fa-solid fa-trash"></i></a>
+                    </div>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+

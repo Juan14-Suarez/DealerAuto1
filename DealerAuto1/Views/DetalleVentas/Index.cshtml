@@ -1,0 +1,78 @@
+﻿@model IEnumerable<DealerAuto1.Models.DetalleVenta>
+
+@{
+    ViewData["Title"] = "DetalleVentas";
+}
+
+<script src="https://kit.fontawesome.com/8fb032c49c.js" crossorigin="anonymous"></script>
+
+<h1>Detalle De Ventas <i class="fa-solid fa-money-check"></i></i></h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-success">Crear Nuevo</a>
+    <a asp-action="Print" class="btn btn-secondary" target="_blank" asp-route-buscar="@ViewBag.BusquedaActual">Imprimir</a>
+</p>
+
+<form asp-controller="DetalleVentas" asp-action="Index" method="get">
+    <p>
+        Buscar: <input type="text" name="buscar" placeholder="IdVehiculo" class="form-text" />
+    <input type="submit" value="Buscar" class="btn btn-sm btn-dark" />
+    </p>
+</form>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.PrecioUnitario)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Cantidad)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Subtotal)
+            </th>
+            <th>
+                Registro
+            </th>
+            <th>
+                IdVehiculo
+            </th>
+            <th>
+                IdVenta
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.PrecioUnitario)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Cantidad)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Subtotal)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.FechaRegistro)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdVehiculoNavigation.IdVehiculo)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdVentaNavigation.IdVenta)
+            </td>
+            <td>
+                    <div class="btn-group" role="group" aria-label="Acciones">
+                    <a asp-action="Edit" class="btn btn-warning" asp-route-id="@item.IdDetalleVenta"><i class="fa-solid fa-pen-to-square"></i></a><br />
+                    <a asp-action="Details" class="btn btn-primary" asp-route-id="@item.IdDetalleVenta"><i class="fa-solid fa-circle-info"></i></a><br />
+                    <a asp-action="Delete" class="btn btn-danger" asp-route-id="@item.IdDetalleVenta"><i class="fa-solid fa-trash"></i></a>
+                    </div>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

@@ -1,0 +1,85 @@
+﻿@model IEnumerable<DealerAuto1.Models.Factura>
+
+@{
+    ViewData["Title"] = "Facturas";
+}
+
+<script src="https://kit.fontawesome.com/8fb032c49c.js" crossorigin="anonymous"></script>
+
+<h1>Facturas <i class="fa-solid fa-receipt"></i></h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-success">Crear Nuevo</a>
+    <a asp-action="Print" class="btn btn-secondary" target="_blank" asp-route-buscar="@ViewBag.BusquedaActual">Imprimir</a>
+</p>
+
+<form asp-controller="Facturas" asp-action="Index" method="get">
+    <p>
+        Buscar: <input type="text" name="buscar" placeholder="IdVehiculo" class="form-text" />
+        <input type="submit" value="Buscar" class="btn btn-sm btn-dark" />
+    </p>
+</form>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                Vehiculo
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.FechaVenta)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.PrecioVenta)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.MetodoPago)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Observaciones)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Cliente)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Empleado)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @($"{item.Vehiculo?.Marca} {item.Vehiculo?.Modelo} ({item.Vehiculo?.Color})")
+                </td>
+                <td>
+                    @item.FechaVenta.ToString("dd/MM/yyyy")
+                </td>
+                <td>
+                    @String.Format("RD$ {0:N2}", item.PrecioVenta)
+                </td>
+                <td>
+                    @item.MetodoPago
+                </td>
+                <td>
+                    @item.Observaciones
+                </td>
+                <td>
+                    @item.Cliente?.Nombre
+                </td>
+                <td>
+                    @item.Empleado?.NombreCompleto
+                </td>
+                <td>
+                    <div class="btn-group" role="group" aria-label="Acciones">
+                        <a asp-action="Edit" class="btn btn-warning" asp-route-id="@item.IdFactura"><i class="fa-solid fa-pen-to-square"></i></a>
+                        <a asp-action="Details" class="btn btn-primary" asp-route-id="@item.IdFactura"><i class="fa-solid fa-circle-info"></i></a>
+                        <a asp-action="Delete" class="btn btn-danger" asp-route-id="@item.IdFactura"><i class="fa-solid fa-trash"></i></a>
+                    </div>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

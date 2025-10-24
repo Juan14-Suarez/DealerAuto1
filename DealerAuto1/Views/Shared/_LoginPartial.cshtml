@@ -1,0 +1,24 @@
+﻿﻿@using Microsoft.AspNetCore.Identity;
+@inject SignInManager<Usuario> signInManager;
+
+<script src="https://kit.fontawesome.com/8fb032c49c.js" crossorigin="anonymous"></script>
+
+<ul class="navbar-nav ms-auto align-items-center">
+    @if (signInManager.IsSignedIn(User))
+    {
+        <li class="nav-item">
+            <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                @Html.AntiForgeryToken()
+                <button type="submit" class="btn btn-link nav-link text-dark p-0"><i class="fa-solid fa-right-from-bracket" style="font-size:25px"></i></button>
+            </form>
+        </li>
+    }
+    else
+    {
+        <li class="nav-item">
+            <a class="nav-link text-dark" asp-controller="Account" asp-action="Login">
+                <i class="fa-solid fa-circle-user" style="font-size:25px"></i>
+            </a>
+        </li>
+    }
+</ul>

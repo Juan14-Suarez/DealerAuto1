@@ -1,0 +1,72 @@
+﻿@model IEnumerable<DealerAuto1.Models.Compra>
+
+@{
+    ViewData["Title"] = "Compras";
+}
+
+<script src="https://kit.fontawesome.com/8fb032c49c.js" crossorigin="anonymous"></script>
+
+<h1>Compras <i class="fa-solid fa-cart-shopping"></i></h1>
+
+<p>
+    <a asp-action="Print" class="btn btn-secondary" target="_blank" asp-route-buscar="@ViewBag.BusquedaActual">Imprimir</a>
+</p>
+
+<form asp-controller="Compras" asp-action="Index" method="get">
+    <p>
+      Buscar: <input type="text" name="buscar" placeholder="Año" class="form-text"/>
+        <input type="submit" value="Buscar" class="btn btn-sm btn-dark" />
+    </p>
+
+</form>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Fecha)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Total)
+            </th>
+            <th>
+                Registro
+            </th>
+            <th>
+                IdProveedor
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Usuario)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Fecha)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Total)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.FechaRegistro)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.IdProveedorNavigation.IdProveedor)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Usuario.Id)
+            </td>
+            <td>
+                    <div class="btn-group" role="group" aria-label="Acciones">
+                    <a asp-action="Edit" class="btn btn-warning" asp-route-id="@item.IdCompra"><i class="fa-solid fa-pen-to-square"></i></a><br />
+                <a asp-action="Details" class="btn btn-primary" asp-route-id="@item.IdCompra"><i class="fa-solid fa-circle-info"></i></a><br />
+                <a asp-action="Delete" class="btn btn-danger" asp-route-id="@item.IdCompra"><i class="fa-solid fa-trash"></i></a>
+                </div>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
